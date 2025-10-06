@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Panel</title>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to bottom right, #87CEFA, #B0E0E6);
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+#loginSection, #adminPanel {
+    width: 380px;
+    padding: 40px 30px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    text-align: center;
+}
+#adminPanel { display:none; width: 95%; max-width: 900px; position: relative; }
+input, button { width: 90%; padding: 12px; margin: 12px 0; border-radius: 8px; font-size: 16px; }
+#addTenantBtn { background: #28a745; color: white; border: none; cursor: pointer; }
+#addTenantBtn:hover { background: #218838; }
+#logoutBtn {
+    background: #f44336;  /* Bright red */
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    
+    position: absolute;   /* Move to absolute positioning */
+    top: 20px;            /* Distance from top */
+    right: 20px;          /* Distance from right */
+    
+    margin: 0;            /* Remove margins */
+    display: inline-block; /* Ensure proper positioning */
+}
+#logoutBtn:hover {
+    background: #d32f2f;  /* Darker red on hover */
+}
+
+table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+th, td { padding: 10px; border: 1px solid #ccc; text-align: center; }
+th { background: #007BFF; color: white; }
+tr:nth-child(even){ background: #f2f2f2; }
+.payment-btn { background: #ffc107; color: #000; }
+.pdf-btn { background: #17a2b8; color: white; }
+.delete-btn { background: #dc3545; color: white; }
+
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="loginSection">
+    <h2>Admin Login</h2>
+    <input type="text" id="adminUsername" placeholder="Username">
+    <input type="password" id="adminPassword" placeholder="Password">
+    <button id="loginBtn">Login</button>
+</div>
+
+<!-- ADMIN PANEL -->
+<div id="adminPanel">
+    <button id="logoutBtn">Logout</button>
+    <h2>Admin Panel</h2>
+    <h3>Add Tenant</h3>
+    <input type="text" id="houseNo" placeholder="House No">
+    <input type="text" id="tenantName" placeholder="Tenant Name">
+    <input type="text" id="tenantPhone" placeholder="Phone">
+    <button id="addTenantBtn">Add Tenant</button>
+
+    <h3>Tenants</h3>
+    <table id="tenantTable">
+        <thead>
+            <tr>
+                <th>House No</th>
+                <th>Name</th>
+                <th>Phone</th>
+                <th>Rent</th>
+                <th>Balance</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js"></script>
+<script src="admin.js"></script>
+
+</body>
+</html>
